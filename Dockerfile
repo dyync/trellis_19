@@ -44,9 +44,7 @@ RUN mkdir -p /root/.cache
 # Expose port
 EXPOSE 7860
 
-# Health check (optional)
-HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
-  CMD python -c "import torch; print(torch.cuda.is_available())"
+
 
 # Run the application
 CMD ["python", "app.py"]
